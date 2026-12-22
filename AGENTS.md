@@ -20,7 +20,7 @@ udata is a customizable and skinnable social platform dedicated to (open) data. 
   - `spatial/`: Geographic/territorial data and zones
   - `dataservices/`: Data service entities
   - `discussions/`: Discussion threads on datasets
-  - `post/`, `topic/`, `pages/`: Editorial content
+  - `post/`, `topic/`, `edito_blocs/`: Editorial content
 
 - **udata/harvest/**: Data harvesting system with pluggable backends:
   - `backends/`: Harvester implementations (DCAT, CKAN, DKAN, CSW, MAAF)
@@ -104,10 +104,10 @@ inv cover
 inv cover --html
 
 # Run specific test file
-pytest udata/core/dataset/tests/test_models.py
+pytest udata/tests/dataset/test_dataset_model.py
 
 # Run specific test
-pytest udata/core/dataset/tests/test_models.py::DatasetModelTest::test_create
+pytest udata/tests/dataset/test_dataset_model.py::DatasetModelTest::test_add_resource
 ```
 
 ### Code Quality
@@ -151,7 +151,7 @@ uv build --wheel
 
 ### Fixtures
 
-- Use factory_boy factories in `udata/tests/factories.py` and module-specific factories
+- Use the factory_boy factories of each module (`udata/core/*/factories.py`); the base class is in `udata/factories.py`
 - Example: `DatasetFactory()`, `OrganizationFactory()`, `UserFactory()`
 - Test fixtures auto-configured via pytest plugin in `udata/tests/plugin.py`
 
@@ -164,7 +164,7 @@ uv build --wheel
 ### Test Environment
 
 - Test settings in `udata.settings.Testing`
-- Environment variables set via pytest.ini: `AUTHLIB_INSECURE_TRANSPORT=true`
+- Environment variables set via `pyproject.toml` (`[tool.pytest]`): `AUTHLIB_INSECURE_TRANSPORT=true`
 - Uses in-memory MongoDB for isolation
 
 ## Code Style Guidelines
@@ -255,7 +255,6 @@ Key settings for local development:
 - `PUBLISH_ON_RESOURCE_EVENTS`: Enable/disable resource event publishing
 - `POST_DISCUSSIONS_ENABLED`: Enable discussion posts
 - `READ_ONLY_MODE`: Disable write operations (for spam mitigation)
-- `ACTIVATE_TERRITORIES`: Enable territorial features
 
 ## Related Projects
 
